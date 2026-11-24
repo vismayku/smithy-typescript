@@ -144,12 +144,13 @@ function filterUndefined(record: Record<string, string | undefined> | undefined)
 }
 
 /**
- * Expands single-value headers into multi-value format for v1 responses.
+ * Wraps serialized header values in arrays for v1 responses.
+ * Commas can be part of dates and quoted values, so they cannot delimit separate headers.
  */
 function expandHeaders(headers: HeaderBag): Record<string, string[]> {
   const result: Record<string, string[]> = {};
   for (const [key, value] of Object.entries(headers)) {
-    result[key] = value.split(",").map((v) => v.trim());
+    result[key] = [value];
   }
   return result;
 }

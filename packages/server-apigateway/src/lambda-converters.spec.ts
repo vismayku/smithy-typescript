@@ -222,7 +222,7 @@ describe("convertVersion2Response", () => {
 });
 
 describe("convertVersion1Response", () => {
-  it("converts a string body response with multi-value headers", () => {
+  it("converts a string body response with comma-joined list headers", () => {
     const httpResponse = {
       statusCode: 201,
       headers: { "x-values": "a, b, c", "content-type": "text/plain" },
@@ -232,11 +232,28 @@ describe("convertVersion1Response", () => {
     const result = convertVersion1Response(httpResponse);
     expect(result.statusCode).toBe(201);
     expect(result.multiValueHeaders).toEqual({
-      "x-values": ["a", "b", "c"],
+      "x-values": ["a, b, c"],
       "content-type": ["text/plain"],
     });
     expect(result.body).toBe("created");
     expect(result.isBase64Encoded).toBe(false);
+  });
+
+  it.each([
+    ["date", "Wed, 21 Oct 2015 07:28:00 GMT"],
+    ["retry-after", "Wed, 21 Oct 2015 07:28:00 GMT"],
+    ["set-cookie", "session=test; Expires=Wed, 21 Oct 2015 07:28:00 GMT; Secure; HttpOnly"],
+    ["content-disposition", 'attachment; filename="report, final.csv"'],
+    ["x-custom", "  first, second  "],
+    ["x-empty", ""],
+  ])("preserves the complete %s header value", (name, value) => {
+    const httpResponse: HttpResponse = {
+      statusCode: 200,
+      headers: { [name]: value },
+    };
+
+    const result = convertVersion1Response(httpResponse);
+    expect(result.multiValueHeaders).toEqual({ [name]: [value] });
   });
 
   it("base64 encodes Uint8Array body", () => {
