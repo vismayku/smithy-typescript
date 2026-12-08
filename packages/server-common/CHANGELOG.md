@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1
+
+### Patch Changes
+
+- 8268725: Accept the event stream media type in the Content-Type and Accept headers of RPC event stream operations.
+- Updated dependencies [8268725]
+  - @smithy/core@3.42.1
+
 ## 0.6.0
 
 ### Minor Changes

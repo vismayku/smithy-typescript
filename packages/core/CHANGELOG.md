@@ -1,5 +1,11 @@
 # Change Log
 
+## 3.42.1
+
+### Patch Changes
+
+- 8268725: Use the event stream media type for the Content-Type and Accept headers of RPC v2 event stream operations.
+
 ## 3.42.0
 
 ### Minor Changes
